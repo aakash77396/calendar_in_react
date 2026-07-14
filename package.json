@@ -7,11 +7,19 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "vite"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.2",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-big-calendar": "^1.20.0",
+    "react-calendar": "^6.0.1",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
+    "router": "^2.2.0",
+    "routes": "^2.1.0",
+    "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
