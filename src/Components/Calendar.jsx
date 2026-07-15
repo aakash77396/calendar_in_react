@@ -1,83 +1,70 @@
 import React from 'react'
+import { useState } from 'react'
 
 function Calendar() {
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+  const [months, setMonths] = useState(1);
+  // const today = new Date();
 
   const info = [
-    { date: "14-07-2026", work: "task 1" },
-    { date: "15-07-2026", work: "task 2" },
-    { date: "16-07-2026", work: "task 3" },
-    { date: "17-07-2026", work: "task 4" },
-    { date: "18-07-2026", work: "" },
-    { date: "19-07-2026", work: "" },
-    { date: "20-07-2026", work: "task 5" },
-    { date: "21-07-2026", work: "task 6" },
-    { date: "23-07-2026", work: "task 8" },
-    { date: "24-07-2026", work: "task 9" },
-    { date: "25-07-2026", work: "task 10" },
-    { date: "26-07-2026", work: "task 11" },
-    { date: "27-07-2026", work: "task 12" },
-    { date: "28-07-2026", work: "task 13" },
+    { date: "15-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "16-07-2026", work: { first: "Task 1", second: "Task2", Third: "Task3" } },
+    { date: "17-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "18-07-2026", work: { first: "Task 1", second: "Task2", Third: "Task3",Fourth:"Task4" } },
+    { date: "19-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "20-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "21-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "22-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "23-07-2026", work: { first: "Task 1", second: "Task2" } },
+    { date: "24-07-2026", work: { first: "Task 1", second: "Task2" } },
+    
   ]
 
-  const rows = [];
-  let row = new Array(7).fill(null);
+  // console.log(info);
+  const clm = [];
 
-  info.forEach((item) => {
-    const [day, month, year] = item.date.split("-");
+  info.forEach((data, i) => {
+    const [day, month, year] = data.date.split("-");
     const date = new Date(year, month - 1, day);
+    const weekDay = date.getDay(); // 0:sunday, 1:monday, 2:Tuesday, 3:Wednesday, 4:Thursday, 5:Friday, 6:Saturday
+    clm.push({
+      ...data,
+      weekDay,
+    });
 
-    const weekDay = date.getDay(); // 0:sunday......6:saturday
+  })
 
-    row[weekDay] = item;
-
-    if (weekDay === 6) {
-      rows.push(row);
-      row = new Array(7).fill(null);
-    }
-
-  });
-
-  if (row.some((cell) => cell != null)) {
-    rows.push(row);
-  };
+  console.log(clm);
 
   return (
-    <div className=' text-center' >
+    <div className=' w-full overflow-x-scroll '>
+      <select name="month" id="month" className='p-2 mb-2 border ' onChange={(e) => { setMonths(e.target.value) }} >
+        <option value="">Select Months</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
 
-      <table>
-        <thead>
-          <tr className='bg-amber-500 ' >
-            {days.map((d) => {
-              return (
-                <th className='px-12 border' key={d}>{d}</th>
-              )
-            })}
+      <div className='flex text-center  bg-gray-100 '>
+        {clm.map((data, i) => {
+          return (
+            <div key={i} className={`border relative min-w-45 ${data.weekDay === 0 || data.weekDay=== 6 ? "  bg-red-100 z-10": ""}`} >
+              <h1 className='bg-amber-500 border-b'>{data.date}</h1>
+              {Object.entries(data.work).map(([key, value],index) => {
+                return (
+                  <div key={index} className=' relative z-1'>
+                    <h1 className=' p-2'>{key}</h1>
+                    <p className='min-h-[10vh] mb-5 '>{value}</p>
+                  </div>
+                )
+              })}
 
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((week, i) => {
-            return (
-              <tr key={i}>
-                {week.map((item, j) => {
-                  return (
-                    <td className={`p-2 border ${ j == 0 || j==6 ? "bg-red-200" : " "}`} key={j}>
-                      {item && (
-                        <>
-                          <p>{item.date}</p>
-                          <p>{item.work}</p>
-                        </>
-                      )}
-                    </td>
-                  )
-                })}
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
