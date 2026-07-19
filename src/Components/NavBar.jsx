@@ -7,6 +7,7 @@ function NavBar() {
       <h1>Application Name </h1>
     </div>
   )
+  
 }
 
 export default NavBar
