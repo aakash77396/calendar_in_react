@@ -1,18 +1,13 @@
-# Base image
-FROM node:20-alpine
-
-# Working directory
+FROM node:20-alpine AS build
 WORKDIR /app
-
-# Copy package.json and install dependencies
 COPY package*.json ./
 RUN npm install
-
-# Copy all files
 COPY . .
+RUN npm run build
 
-# Expose port (Vite default: 5173)
-EXPOSE 5173
-
-# Start command
-CMD ["npm", "run", "build"]
+FROM node:20-alpine
+WORKDIR /app
+RUN npm install -g serve
+COPY --from=build /app/dist ./dist
+EXPOSE 3000
+CMD ["serve", "-s", "dist", "-l", "3000"]
